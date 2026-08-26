@@ -657,40 +657,79 @@ Output:
 # Project Structure
 
 ```text
-EMI-Predict-AI/
-│
-├── data/
-│   └── emi_prediction_dataset.csv
-│
-├── notebooks/
-│   ├── EMIPredict_AI_Model_Development.ipynb
-│   └── images/
-│
-├── models/
-│   ├── final_classifier.joblib
-│   ├── final_regressor.joblib
-│   ├── scaler.joblib
-│   ├── label_encoder.joblib
-│   └── feature_names.joblib
-│
-├── pages/
-│   ├── 1_Eligibility_Prediction.py
-│   ├── 2_EMI_Calculator.py
-│   ├── 3_Model_Performance.py
-│   └── 4_Data_Insights.py
-│
-├── utils/
-│   ├── model_loader.py
-│   ├── form_inputs.py
-│   └── preprocessing.py
-│
-├── assets/
-│   └── *.png
-│
-├── Home.py
-├── requirements.txt
-└── README.md
+EMI-Predictor
+├─ .devcontainer
+│  └─ devcontainer.json
+├─ .streamlit
+│  └─ config.toml
+├─ assets
+│  ├─ avp_xgboost.png
+│  ├─ chart01_eligibility_distribution.png
+│  ├─ chart02_max_emi_distribution.png
+│  ├─ chart12_correlation_heatmap.png
+│  ├─ cm_xgboost.png
+│  ├─ featimp_clf_xgb.png
+│  ├─ featimp_reg_xgb.png
+│  ├─ model_comparison_clf.png
+│  └─ model_comparison_reg.png
+├─ data
+│  └─ emi_prediction_dataset.csv
+├─ Home.py
+├─ models
+│  ├─ feature_names.joblib
+│  ├─ final_classifier.joblib
+│  ├─ final_regressor.joblib
+│  ├─ label_encoder.joblib
+│  └─ scaler.joblib
+├─ notebooks
+│  ├─ EMIPredict_AI_Model_Development.ipynb
+│  └─ images
+│     ├─ avp_decision_tree.png
+│     ├─ avp_linear_regression.png
+│     ├─ avp_random_forest.png
+│     ├─ avp_xgboost.png
+│     ├─ chart01_eligibility_distribution.png
+│     ├─ chart02_max_emi_distribution.png
+│     ├─ chart03_scenario_distribution.png
+│     ├─ chart04_age_distribution.png
+│     ├─ chart05_salary_distribution.png
+│     ├─ chart06_credit_score_distribution.png
+│     ├─ chart07_creditscore_vs_eligibility.png
+│     ├─ chart08_salary_vs_eligibility.png
+│     ├─ chart09_employment_vs_eligibility.png
+│     ├─ chart10_salary_vs_maxemi.png
+│     ├─ chart11_scenario_vs_maxemi.png
+│     ├─ chart12_correlation_heatmap.png
+│     ├─ chart13_scenario_eligibility_mix.png
+│     ├─ chart14_education_vs_eligibility.png
+│     ├─ cm_decision_tree.png
+│     ├─ cm_logistic_regression.png
+│     ├─ cm_random_forest.png
+│     ├─ cm_xgboost.png
+│     ├─ featimp_clf_dt.png
+│     ├─ featimp_clf_rf.png
+│     ├─ featimp_clf_xgb.png
+│     ├─ featimp_reg_dt.png
+│     ├─ featimp_reg_rf.png
+│     ├─ featimp_reg_xgb.png
+│     ├─ missing_values_before_cleaning.png
+│     ├─ model_comparison_clf.png
+│     └─ model_comparison_reg.png
+├─ pages
+│  ├─ 1_Eligibility_Prediction.py
+│  ├─ 2_EMI_Calculator.py
+│  ├─ 3_Model_Performance.py
+│  └─ 4_Data_Insights.py
+├─ README.md
+├─ requirements.txt
+└─ utils
+   ├─ form_inputs.py
+   ├─ model_loader.py
+   ├─ preprocessing.py
+   └─ __init__.py
+
 ```
+``
 
 ---
 
