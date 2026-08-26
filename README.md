@@ -766,25 +766,13 @@ random_state = 42
 
 # Author
 
-**MOHIT SINGH RAJPUT — AI/ML Engineer**
+**Ishank Mishra — AI/ML Engineer**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/Ishank2301)
 [![GitHub](https://img.shields.io/badge/GitHub-121011?style=flat-square&logo=github&logoColor=white)](https://github.com/Ishank2301)
 [![Kaggle](https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/Ishank2905)
 [![Email](https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:ishankmishra579@gmail.com)
 
----
-
-# Acknowledgements
-
-* Scikit-Learn
-* XGBoost
-* MLflow
-* Streamlit
-* Pandas
-* NumPy
-* Matplotlib & Seaborn
-* Open Source Community
 
 ---
 
