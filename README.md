@@ -1,6 +1,19 @@
-<div align="center">
-
 # 💳 EMI-Predictor : Loan Eligibility & Safe EMI Prediction System
+
+**[Live Demo](https://ishank2301.github.io/EMI-Predictor/)**
+
+Calculate interest, total repayment and budget headroom at a fixed annual rate. This demo uses an amortization formula. The separate Streamlit app adds model-based estimates and data exploration.
+
+Run the browser demo from the repository root with `python -m http.server 8080 --directory demo` and open [localhost:8080](http://localhost:8080). It uses HTML, CSS and JavaScript without a build step, server credentials or uploads. Publish the contents of `demo/` on GitHub Pages.
+
+For the Python 3.11 and Streamlit app, start in a clean virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run Home.py
+```
+
+No environment variables are required. Use only trusted model files in `models/`. The app also reads the bundled training data for its insights page. Run `python -m unittest test_loan` to check the loan math.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-orange)
@@ -11,11 +24,7 @@
 ![Status](https://img.shields.io/badge/Status-Completed-success)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**🔗 Live App:** 
-
 > An end-to-end Machine Learning project that predicts a loan applicant's **EMI eligibility** and their **maximum safe monthly EMI**, helping financial institutions make faster, more consistent, and data-driven lending decisions.
-
-</div>
 
 ---
 
@@ -103,18 +112,9 @@ This project addresses these challenges with a trained classifier for eligibilit
 
 ---
 
-# Live Demo
+## Choosing an interface
 
-The Streamlit application is deployed and publicly accessible here:
-
-**🔗 **
-
-Use it to try both modules directly in the browser, no local setup required:
-
-* **Eligibility Prediction** — enter an applicant's income, expense, and credit details to get an eligibility decision with full class-probability breakdown
-* **EMI Calculator** — get the maximum safe monthly EMI estimate for that applicant, compared against their requested EMI
-
-> Note: Streamlit Community Cloud apps sleep after periods of inactivity. If the link shows a "waking up" screen, wait a few seconds and it will load normally.
+The [browser calculator](https://ishank2301.github.io/EMI-Predictor/) supports loan payment scenarios without collecting applicant details. Run Streamlit locally for model-based eligibility classification and estimated payment capacity. Model outputs are illustrative and should not be used for lending decisions.
 
 ---
 
@@ -570,8 +570,6 @@ Tuned via `RandomizedSearchCV`. Outperformed all other candidates on every regre
 
 # Installation Guide
 
-> Prefer not to install anything? Try the live app instead: [emi-predict-ai-app.streamlit.app](https://emi-predict-ai-app.streamlit.app/)
-
 ```bash
 git clone <repository-url>
 
@@ -773,6 +771,4 @@ random_state = 42
 [![Kaggle](https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/Ishank2905)
 [![Email](https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:ishankmishra579@gmail.com)
 
-
 ---
-

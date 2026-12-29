@@ -7,6 +7,7 @@ afford, then compares that figure against what they actually requested.
 """
 
 import streamlit as st
+from utils.loan import annuity_factor
 from utils.model_loader import get_models
 from utils.form_inputs import render_applicant_form
 from utils.preprocessing import build_feature_row, needs_scaling
@@ -28,6 +29,11 @@ st.caption("Fill in the applicant's details below to estimate the largest monthl
 models = get_models()
 
 raw = render_applicant_form()
+annual_rate = st.number_input(
+    "Nominal annual interest rate (%)", min_value=0.0, max_value=100.0, value=10.0, step=0.1
+)
+st.caption("Fixed monthly payments exclude fees. Interest affects the comparison only. "
+           "The model estimate is illustrative and does not represent lender approval.")
 
 st.divider()
 
@@ -53,7 +59,8 @@ if calculate_clicked:
 
     predicted_emi = reg.predict(X_input)[0]
 
-    requested_installment = raw['requested_amount'] / raw['requested_tenure']
+    factor = annuity_factor(annual_rate, int(raw['requested_tenure']))
+    requested_installment = raw['requested_amount'] / factor
 
     st.divider()
 
@@ -99,7 +106,7 @@ if calculate_clicked:
             
         )
 
-        max_affordable_amount = predicted_emi * raw['requested_tenure']
+        max_affordable_amount = max(0, predicted_emi) * factor
 
         st.write(f":material/info: At the requested {raw['requested_tenure']}-month tenure, a loan amount up to "
                  f"**\u20b9{max_affordable_amount:,.0f}** would stay within the safe EMI limit.")
