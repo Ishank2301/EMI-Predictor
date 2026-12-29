@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Plan your monthly instalments · EMI calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><strong>EMI calculator</strong><a href="https://github.com/Ishank2301/EMI-Predictor">View source ↗</a></header>
+  <main>
+    <h1>Plan your monthly instalments</h1>
+    <p>Compare a fixed-rate loan with your own monthly budget. The totals include interest over the entire term.</p>
+    <article>
+      <form id="controls">
+        <div class="fields">
+          <label>Loan amount (₹)<input type="number" id="amount" required value="200000" min="1" max="1000000000.0" step="any"></label>
+          <label>Months<input type="number" id="months" required value="24" min="1" max="600" step="1"></label>
+          <label>Annual rate (%)<input type="number" id="rate" required value="10" min="0" max="100" step="any"></label>
+          <label>Monthly budget (₹)<input type="number" id="budget" required value="10000" min="0" max="1000000000.0" step="any"></label></div>
+        <button>Calculate payments →</button>
+      </form>
+      <section aria-live="polite">
+        <h2>Payment breakdown</h2>
+        <div id="results">Loading…</div>
+        <noscript>Please enable JavaScript for this interactive demo.</noscript>
+      </section>
+    </article>
+    <footer>Fixed nominal rate, monthly compounding and payments at month-end. Excludes fees, insurance and taxes. This calculation runs locally and does not assess credit eligibility or provide financial advice.</footer>
+  </main>
+  
+  <script src="app.js"></script>
+</body>
+</html>
