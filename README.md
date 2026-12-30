@@ -1,6 +1,6 @@
 # 💳 EMI-Predictor : Loan Eligibility & Safe EMI Prediction System
 
-**[Live application](https://ishank-emi-planner.vercel.app/)** · [API and database health](https://ishank-emi-planner.vercel.app/api/health)
+**[Live Demo](https://ishank-emi-planner.vercel.app/)** · [API and database health](https://ishank-emi-planner.vercel.app/api/health)
 
 The API computes amortization and budget headroom on the server. It does not predict loan eligibility. The deployed calculation uses the annuity function from utils/loan.py. Set DATABASE_URL to the Neon connection string over TLS. Server startup creates the required table. Use independent deployments and storage for testing. Only daily request counts are stored. Financial form entries are processed in memory.
 
