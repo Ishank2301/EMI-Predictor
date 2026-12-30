@@ -12,7 +12,7 @@ Use Python 3.12. From `hosted/`, run `python -m pip install -r requirements.txt 
 
 The original Pages site is separate from the production service linked above.
 
-**[Static version](https://ishank2301.github.io/EMI-Predictor/)**
+**Local offline edition**
 
 Calculate interest, total repayment and budget headroom at a fixed annual rate. This demo uses an amortization formula. The separate Streamlit app adds model-based estimates and data exploration.
 
@@ -126,7 +126,7 @@ This project addresses these challenges with a trained classifier for eligibilit
 
 ## Choosing an interface
 
-The [browser calculator](https://ishank2301.github.io/EMI-Predictor/) supports loan payment scenarios without collecting applicant details. Run Streamlit locally for model-based eligibility classification and estimated payment capacity. Model outputs are illustrative and should not be used for lending decisions.
+The [hosted calculator](https://ishank-emi-planner.vercel.app/) supports loan payment scenarios without collecting applicant details. Run Streamlit locally for model-based eligibility classification and estimated payment capacity. Model outputs are illustrative and should not be used for lending decisions.
 
 ---
 
