@@ -1,6 +1,18 @@
 # 💳 EMI-Predictor : Loan Eligibility & Safe EMI Prediction System
 
-**[Live Demo](https://ishank2301.github.io/EMI-Predictor/)**
+**[Live application](https://ishank-emi-planner.vercel.app/)** · [API and database health](https://ishank-emi-planner.vercel.app/api/health)
+
+The API computes amortization and budget headroom on the server. It does not predict loan eligibility. The deployed calculation uses the annuity function from utils/loan.py. Set DATABASE_URL to the Neon connection string over TLS. Server startup creates the required table. Use independent deployments and storage for testing. Only daily request counts are stored. Financial form entries are processed in memory.
+
+## Full-stack setup
+
+Use Python 3.12. From `hosted/`, run `python -m pip install -r requirements.txt uvicorn`, then `python -m uvicorn main:app --no-access-log`. Deploy only the prepared `hosted/` directory. The FastAPI client and API use the same origin. Keep credentials outside Git.
+
+## Earlier static edition and development notes
+
+The original Pages site is separate from the production service linked above.
+
+**[Static version](https://ishank2301.github.io/EMI-Predictor/)**
 
 Calculate interest, total repayment and budget headroom at a fixed annual rate. This demo uses an amortization formula. The separate Streamlit app adds model-based estimates and data exploration.
 
