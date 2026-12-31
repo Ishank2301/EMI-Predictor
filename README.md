@@ -2,21 +2,30 @@
 
 **[Live Demo](https://ishank-emi-planner.vercel.app/)** · [API and database health](https://ishank-emi-planner.vercel.app/api/health)
 
-The API computes amortization and budget headroom on the server. It does not predict loan eligibility. The deployed calculation uses the annuity function from utils/loan.py. Set DATABASE_URL to the Neon connection string over TLS. Server startup creates the required table. Use independent deployments and storage for testing. Only daily request counts are stored. Financial form entries are processed in memory.
+The API computes amortization and budget headroom on the server. It does not predict loan eligibility. The deployed API imports `hosted/loan.py`. The separate `utils/loan.py` copy is exercised by `test_loan.py`. Set DATABASE_URL to the Neon connection string over TLS. Server startup creates the required table. Use independent deployments and storage for testing. Only daily request counts are stored. Financial form entries are processed in memory.
 
 ## Full-stack setup
 
 Use Python 3.12. From `hosted/`, run `python -m pip install -r requirements.txt uvicorn`, then `python -m uvicorn main:app --no-access-log`. Deploy only the prepared `hosted/` directory. The FastAPI client and API use the same origin. Keep credentials outside Git.
 
+## Next-stage engineering plan
+
+[Engineering roadmap](ROADMAP.md) · Planned work and release criteria
+
+1. **Hardening.** Keep the hosted and local annuity functions aligned and test zero rates and boundary terms.
+2. **Infrastructure and CI/CD.** Build a calculator-only container, isolate database credentials and test Vercel previews.
+3. **Observability and benchmarks.** Track payment errors, counter reliability and model quality separately.
+4. **Feature expansion.** Add a reconciled payment schedule and compare prepayment scenarios.
+
 ## Earlier static edition and development notes
 
-The original Pages site is separate from the production service linked above.
+The Pages address redirects to the hosted service. Run the offline edition locally using the instructions below.
 
 **Local offline edition**
 
 Calculate interest, total repayment and budget headroom at a fixed annual rate. This demo uses an amortization formula. The separate Streamlit app adds model-based estimates and data exploration.
 
-Run the browser demo from the repository root with `python -m http.server 8080 --directory demo` and open [localhost:8080](http://localhost:8080). It uses HTML, CSS and JavaScript without a build step, server credentials or uploads. Publish the contents of `demo/` on GitHub Pages.
+Run the browser demo from the repository root with `python -m http.server 8080 --directory demo` and open [localhost:8080](http://localhost:8080). It uses HTML, CSS and JavaScript without a build step, server credentials or uploads.
 
 For the Python 3.11 and Streamlit app, start in a clean virtual environment.
 
@@ -572,10 +581,12 @@ Tuned via `RandomizedSearchCV`. Outperformed all other candidates on every regre
 
 ## Deployment Roadmap
 
+These milestones concern the separate prediction workflow. The public calculator already has an API. See the [phased plan](ROADMAP.md) for release criteria.
+
 * Docker containerization
 * CI/CD pipeline
-* Cloud deployment
-* REST API for programmatic access
+* Private cloud deployment for approved models
+* REST API for authenticated model inference
 * Monitoring dashboard for live prediction quality
 
 ---
@@ -583,9 +594,8 @@ Tuned via `RandomizedSearchCV`. Outperformed all other candidates on every regre
 # Installation Guide
 
 ```bash
-git clone <repository-url>
-
-cd EMI-Predict-AI
+git clone https://github.com/Ishank2301/EMI-Predictor.git
+cd EMI-Predictor
 
 pip install -r requirements.txt
 ```
