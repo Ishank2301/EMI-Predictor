@@ -2,7 +2,7 @@
 
 **[Live Demo](https://ishank-emi-planner.vercel.app/)** · [API and database health](https://ishank-emi-planner.vercel.app/api/health)
 
-The API computes amortization and budget headroom on the server. It does not predict loan eligibility. The deployed API imports `hosted/loan.py`. The separate `utils/loan.py` copy is exercised by `test_loan.py`. Set DATABASE_URL to the Neon connection string over TLS. Server startup creates the required table. Use independent deployments and storage for testing. Only daily request counts are stored. Financial form entries are processed in memory.
+The API computes amortization and budget headroom on the server. It does not predict loan eligibility. The deployed API imports `hosted/loan.py`. The local `utils/loan.py` re-exports this same calculation. Payments keep full precision through calculations and display two decimal places. From the repository root run `python -m unittest test_loan test_calculator` with the hosted dependencies installed. Set DATABASE_URL to the Neon connection string over TLS. Server startup creates the required table. Use independent deployments and storage for testing. Only daily request counts are stored. Financial form entries are processed in memory.
 
 ## Full-stack setup
 

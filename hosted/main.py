@@ -1,5 +1,4 @@
 import os
-import math
 from pathlib import Path
 
 import psycopg
@@ -36,7 +35,7 @@ def health():
         with database() as db:
             db.execute("SELECT 1 FROM requests_by_day LIMIT 1")
         return {"status": "ok", "database": "connected"}
-    except psycopg.Error:
+    except (psycopg.Error, KeyError):
         raise HTTPException(503, "Database unavailable") from None
 
 
@@ -50,16 +49,34 @@ def count_run():
 
 @app.on_event("startup")
 def schema():
+    try:
+        initialize_counter()
+    except (psycopg.Error, KeyError):
+        # Keep the service available to report a retryable outage.
+        pass
+
+
+def initialize_counter():
     with database() as db:
         db.execute("SELECT pg_advisory_xact_lock(597012)")
         db.execute("CREATE TABLE IF NOT EXISTS requests_by_day(day date PRIMARY KEY,runs bigint NOT NULL)")
+
+
+def record_calculation():
+    try:
+        return count_run()
+    except (psycopg.Error, KeyError):
+        raise HTTPException(503, "Counter unavailable. Please retry.", headers={"Retry-After": "5"}) from None
 
 
 def currency(value):
     return f"₹{value:,.2f}"
 
 
-from loan import annuity_factor
+if __package__:
+    from .loan import annuity_factor
+else:
+    from loan import annuity_factor
 
 
 class Loan(BaseModel):
@@ -80,4 +97,4 @@ def calculate(data: Loan):
         ("Total payable", currency(total)),
         ("Principal at your budget", currency(data.budget*factor)),
         ("Monthly budget less payment", currency(data.budget-payment)),
-    ], "runs": count_run()}
+    ], "runs": record_calculation()}
