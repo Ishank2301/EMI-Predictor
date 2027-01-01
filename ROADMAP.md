@@ -8,11 +8,13 @@ The following work is planned. Complete each phase’s acceptance checks before 
 
 ## Phase 1 · Immediate hardening and technical debt
 
-- [ ] Remove the duplication between `utils/loan.py` and `hosted/loan.py` using a shared packaged module or a verified build copy. Until then, run `test_loan.py` against both functions.
-- [ ] Test terms of 1 and 600 months, zero and tiny positive rates, a zero budget and a negative monthly balance. Use an independent decimal reference and define when displayed values round.
-- [ ] Map unavailable PostgreSQL writes in `hosted/main.py` to a retryable response. Keep invalid inputs distinct from temporary failures in `hosted/app.js`.
+- [x] Remove the duplication between `utils/loan.py` and `hosted/loan.py` using a shared packaged module or a verified build copy. Until then, run `test_loan.py` against both functions.
+- [x] Test terms of 1 and 600 months, zero and tiny positive rates, a zero budget and a negative monthly balance. Use an independent decimal reference and define when displayed values round.
+- [x] Map unavailable PostgreSQL writes in `hosted/main.py` to a retryable response. Keep invalid inputs distinct from temporary failures in `hosted/app.js`.
 
 **Acceptance** At 0% over 12 months a principal of ₹120,000 costs ₹10,000 per month. The 12% reference case in `test_loan.py` must agree to the displayed cent. Invalid terms never increment the counter.
+
+**Phase 1 verification** — Checked loan calculation parity, boundary terms and failure handling for usage counters. 6 tests, release build and live API checks.
 
 ## Phase 2 · Production infrastructure and CI/CD
 
