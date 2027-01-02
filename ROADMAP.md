@@ -18,11 +18,17 @@ The following work is planned. Complete each phase’s acceptance checks before 
 
 ## Phase 2 · Production infrastructure and CI/CD
 
-- [ ] Build a multi-stage Dockerfile using `hosted/requirements.txt` and a non-root API image. Add `docker-compose.yml` for the calculator, an isolated PostgreSQL database and a versioned migration for `requests_by_day`.
-- [ ] Add GitHub Actions for Ruff, `python -m unittest test_loan`, endpoint tests against disposable PostgreSQL, a Docker build and a browser budget check. Exclude applicant records and model files from all public artifacts.
-- [ ] Give Vercel preview and development separate database credentials. Promote the validated `hosted/` release only after testing both health and calculation routes. Retain the previous release with backward-compatible tables.
+- [x] Build a multi-stage Dockerfile using `hosted/requirements.txt` and a non-root API image. Add `docker-compose.yml` for the calculator, an isolated PostgreSQL database and a versioned migration for `requests_by_day`.
+- [x] Add GitHub Actions for Ruff, `python -m unittest test_loan`, endpoint tests against disposable PostgreSQL, a Docker build and a browser budget check. Exclude applicant records and model files from all public artifacts.
+- [x] Give Vercel preview and development separate database credentials. Promote the validated `hosted/` release only after testing both health and calculation routes. Retain the previous release with backward-compatible tables.
 
 **Acceptance** A clean Compose run and the preview agree on payment, interest, principal at budget and monthly balance. A rollback leaves existing counter rows intact.
+
+**Phase 2 verification**
+
+Compose checked payment, budget, interest and balance, then verified one counter row across an API restart. The protected preview and production passed health and payment checks with scoped counter roles. Compare all budget fields in preview and test rollback on a disposable database.
+
+The release used the Vercel CLI. The optional Actions deployment job still needs repository settings and a production token.
 
 ## Phase 3 · Observability and benchmarking
 
